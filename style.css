@@ -1,0 +1,221 @@
+/* Reset & Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+::selection {
+  background-color: #0807e6;
+  color: #ffffff;
+}
+
+::-moz-selection {
+  background-color: #0807e6;
+  color: #ffffff;
+}
+
+body {
+  background-color: #17242d;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #111111;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 36px 18px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body, .program-card, .program-title, .program-type, .day-badge, .badge-exclusive {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.page-container {
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+}
+
+/* Page Header Title */
+.page-header {
+  text-align: center;
+  margin-bottom: 36px;
+  padding: 0 10px;
+}
+
+.main-title {
+  font-size: 28px;
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  line-height: 1.35;
+  display: inline-block;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.main-title::after {
+  content: '';
+  display: block;
+  width: 72px;
+  height: 4px;
+  background-color: #e23c55;
+  margin: 12px auto 0 auto;
+  border-radius: 2px;
+}
+
+/* 4-column Grid Layout no Desktop */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  justify-content: center;
+}
+
+/* Program Card Styling */
+.program-card {
+  background-color: #dddddd;
+  border: 2.5px solid #8ea850;
+  border-radius: 2.5px;
+  padding: 22px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  min-height: 235px;
+}
+
+.program-card:hover {
+  transform: translateY(-3px);
+  border-color: #a4c25f;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* Logo Area */
+.logo-wrapper {
+  height: 100px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.program-img {
+  width: 92px;
+  height: 92px;
+  max-height: 92px;
+  max-width: 92px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.red-x-img {
+  width: 54px;
+  height: 54px;
+  max-height: 54px;
+  max-width: 54px;
+  border-radius: 0;
+  box-shadow: none;
+  object-fit: contain;
+  opacity: 0.88;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.program-card:hover .red-x-img {
+  transform: scale(1.08);
+  opacity: 1;
+}
+
+/* Program Title */
+.program-title {
+  font-size: 17.5px;
+  font-weight: 700;
+  color: #111111;
+  line-height: 1.25;
+  margin: 0 0 5px 0;
+  letter-spacing: -0.2px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+/* Day Tag (onde ficava o [PROGRAMA]) */
+.program-type {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1e293b;
+  letter-spacing: 0.4px;
+  margin-bottom: 0;
+  display: block;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1140px) {
+  .cards-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+}
+
+/* 2 Colunas para Celular e Telas Menores */
+@media (max-width: 768px) {
+  body {
+    padding: 20px 10px;
+  }
+
+  .main-title {
+    font-size: 20px;
+  }
+
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .program-card {
+    padding: 16px 10px;
+    min-height: 205px;
+    justify-content: center;
+  }
+
+  .logo-wrapper {
+    height: 82px;
+    margin-bottom: 8px;
+  }
+
+  .program-img {
+    width: 76px;
+    height: 76px;
+    max-height: 76px;
+    max-width: 76px;
+  }
+
+  .red-x-img {
+    width: 46px;
+    height: 46px;
+    max-height: 46px;
+    max-width: 46px;
+  }
+
+  .program-title {
+    font-size: 14.5px;
+    min-height: 38px;
+  }
+
+  .program-type {
+    font-size: 11px;
+    letter-spacing: 0.2px;
+  }
+}
